@@ -1,0 +1,44 @@
+/* global.css — base reset for the web build only.
+   We deliberately DO NOT force `overflow: hidden`, because long
+   sign-up forms (register-student, register-business, …) have to
+   scroll on smaller viewports. */
+
+html, body, #root, #__next, #expo-root {
+  margin: 0;
+  padding: 0;
+  /* Pink page wash — MUST stay in sync with +html.tsx's inline
+     `background: #FFF7FB` on <html>/<body>. The previous grey
+     (#f4f5f8) overrode the inline pink the moment global.css loaded,
+     producing a visible PINK → GREY → PINK flash on web cold loads
+     while React was still mounting. Same colour everywhere = the
+     first-paint pink stays put until the welcome page paints over it. */
+  background: #FFF7FB;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Prevent the whole page being zoomed in mobile browsers */
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* React-Native-Web sometimes wraps the root in extra divs that don't
+   inherit the full height. Make sure they expand. */
+#root, #__next, #expo-root,
+body > div,
+#root > div,
+#__next > div,
+#expo-root > div {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Stop the iOS-style "flick to scroll" highlight from showing on Pressables */
+* { -webkit-tap-highlight-color: transparent; }
+
+/* Inputs feel native */
+input, textarea { outline: none; }

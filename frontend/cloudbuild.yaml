@@ -1,0 +1,31 @@
+substitutions:
+  _IMAGE: ""
+  _API_URL: ""
+  _WEB_URL: ""
+  _SUPABASE_URL: ""
+  _SUPABASE_ANON_KEY: ""
+  _GOOGLE_MAPS_API_KEY: ""
+  _SUPERADMIN_EMAIL: "skillbridge.projekt@gmail.com"
+
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --tag
+      - ${_IMAGE}
+      - --build-arg
+      - EXPO_PUBLIC_API_URL=${_API_URL}
+      - --build-arg
+      - EXPO_PUBLIC_WEB_URL=${_WEB_URL}
+      - --build-arg
+      - EXPO_PUBLIC_SUPABASE_URL=${_SUPABASE_URL}
+      - --build-arg
+      - EXPO_PUBLIC_SUPABASE_ANON_KEY=${_SUPABASE_ANON_KEY}
+      - --build-arg
+      - EXPO_PUBLIC_GOOGLE_MAPS_API_KEY=${_GOOGLE_MAPS_API_KEY}
+      - --build-arg
+      - EXPO_PUBLIC_SUPERADMIN_EMAIL=${_SUPERADMIN_EMAIL}
+      - .
+
+images:
+  - ${_IMAGE}

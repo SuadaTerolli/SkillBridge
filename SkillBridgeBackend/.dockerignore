@@ -1,0 +1,9 @@
+.env
+.env.*
+.git
+.idea
+.vscode
+.DS_Store
+target
+HELP.md
+*.iml

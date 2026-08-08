@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "skillbridge",
+    "slug": "skillbridge",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/skillbridge-logo-pink.png",
+    "scheme": "skillbridge",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.skillbridge.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/images/skillbridge-logo-pink.png"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyCVvSgKWJ1-lqmh5yaDQIMQ8PbP-xTHdaE"
+        }
+      }
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/images/skillbridge-logo-pink.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/skillbridge-logo-pink.png",
+          "imageWidth": 340,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFF7FB",
+          "dark": {
+            "backgroundColor": "#FFF7FB"
+          }
+        }
+      ],
+      "expo-font",
+      "expo-web-browser"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "48077908-ddd6-4245-8f64-0012e39ff9d9"
+      }
+    }
+  }
+}

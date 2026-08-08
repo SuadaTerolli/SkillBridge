@@ -1,0 +1,47 @@
+# OS files
+.DS_Store
+Thumbs.db
+.fuse_hidden*
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Local backup of the old nested frontend Git repo
+.frontend-git-backup/
+
+# Node / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Java / Maven
+target/
+build/
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+
+# Logs
+*.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# Native signing keys / certificates
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision

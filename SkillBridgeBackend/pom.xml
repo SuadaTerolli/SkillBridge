@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.4.5</version>
+		<relativePath/>
+	</parent>
+
+	<groupId>com.skillbridge</groupId>
+	<artifactId>SkillBridge</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>SkillBridge</name>
+	<description>SkillBridge backend API — connecting businesses with students and freelancers</description>
+
+	<properties>
+		<java.version>22</java.version>
+		<jjwt.version>0.12.6</jjwt.version>
+		<openai.version>2.5.0</openai.version>
+		<paypal.version>1.14.0</paypal.version>
+		<openpdf.version>2.0.3</openpdf.version>
+		<springdoc.version>2.8.6</springdoc.version>
+	</properties>
+
+	<dependencies>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+
+		<!-- JPA/Hibernate ORM — reads your @Entity model classes and creates /
+		     updates tables in Supabase on startup (ddl-auto=update in properties) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+
+		<!-- Spring Security filter chain — used by JwtAuthFilter and SecurityConfig
+		     to protect all endpoints and extract the user UUID from Supabase JWTs -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+
+		<!-- Bean Validation — enables @NotBlank, @Email, @Size, @Pattern on
+		     DTO request classes so invalid input is rejected before hitting services -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+
+		<!-- WebClient (reactive, non-blocking HTTP client) — used exclusively by
+		     SupabaseAdminService to call the Supabase Admin REST API via HTTP,
+		     for example to permanently delete a user's auth.users record -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webflux</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+
+
+
+		<!-- PostgreSQL JDBC driver — runtime only, Hibernate uses it internally -->
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+
+
+		<!-- JWT VALIDATION
+		     Supabase issues a signed JWT to every user on login. The backend
+		     validates that token on every request using the JWT secret from Supabase -->
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-api</artifactId>
+			<version>${jjwt.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-impl</artifactId>
+			<version>${jjwt.version}</version>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-jackson</artifactId>
+			<version>${jjwt.version}</version>
+			<scope>runtime</scope>
+		</dependency>
+
+
+		<!-- FCM push notifications removed from this build — the
+		     firebase-admin dependency is no longer needed. In-app
+		     notifications still work through NotificationService;
+		     the frontend polls /api/notifications/unread-count for
+		     the bell badge instead. -->
+
+
+		<!-- OPENAI — JOB RECOMMENDATIONS -->
+		<dependency>
+			<groupId>com.openai</groupId>
+			<artifactId>openai-java</artifactId>
+			<version>${openai.version}</version>
+		</dependency>
+
+
+		<!-- PAYPAL — SUBSCRIPTION PAYMENTS (WEB)
+		     PayPal REST SDK for capturing subscription payments made via the web
+		     app. Android subscriptions use Google Play Billing which is handled
+		     entirely on the frontend — the backend just records the result.
+		     These are SANDBOX credentials for development. When going live, replace
+		     the client ID and secret with Live app credentials and change
+		     paypal.mode=live in application.properties. -->
+		<dependency>
+			<groupId>com.paypal.sdk</groupId>
+			<artifactId>rest-api-sdk</artifactId>
+			<version>${paypal.version}</version>
+		</dependency>
+
+
+		<!-- PDF EXPORT -->
+		<dependency>
+			<groupId>com.github.librepdf</groupId>
+			<artifactId>openpdf</artifactId>
+			<version>${openpdf.version}</version>
+		</dependency>
+
+		<!-- WORD (.docx) EXPORT — Apache POI XWPF for generating Word documents.
+		     Used by DocxExportService alongside the PDF exporter so users can
+		     download their job history / CV as either format. -->
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi-ooxml</artifactId>
+			<version>5.3.0</version>
+		</dependency>
+
+
+		<!-- SWAGGER / API DOCUMENTATION
+		     springdoc-openapi auto-generates interactive API docs by reading your
+		     @RestController classes. After startup, open /swagger-ui.html in a
+		     browser to browse and test all endpoints without needing Postman. -->
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>${springdoc.version}</version>
+		</dependency>
+
+
+		<!-- LOMBOK
+		     Generates boilerplate at compile time: @Getter, @Setter, @Builder,
+		     @NoArgsConstructor, @AllArgsConstructor, @Data, @Slf4j, etc. -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+
+		<!-- SPRING MAIL
+		     Used by EmailService to send transactional emails: account approved/rejected,
+		     payment confirmations. Configure SMTP credentials in application.properties. -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-mail</artifactId>
+		</dependency>
+
+		<!-- GOOGLE PLAY BILLING VERIFICATION — deferred to production
+		     Add google-api-services-androidpublisher, google-api-client, and
+		     google-auth-library-oauth2-http here when wiring up server-side
+		     Google Play purchase token verification. The stub in PaymentServiceImpl
+		     already returns true (trusts the Android client) until then. -->
+
+		<!-- DOTENV — cross-platform .env support
+		     Lets Spring Boot read `${VAR}` interpolations in
+		     application.properties straight from a .env file at the
+		     project root, so Mac users don't have to `export …` in
+		     every shell and Windows users don't have to fiddle with
+		     System Properties. Same .env file works on both OSes. -->
+		<dependency>
+			<groupId>me.paulschwarz</groupId>
+			<artifactId>spring-dotenv</artifactId>
+			<version>4.0.0</version>
+		</dependency>
+
+		<!-- TESTING
+		     spring-boot-starter-test includes JUnit 5, Mockito, and AssertJ —
+		     everything needed to write unit and integration tests. -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+	</dependencies>
+
+	<build>
+		<plugins>
+
+			<!-- maven-compiler-plugin — registers Lombok as an annotation processor
+			     so that @Getter, @Builder, etc. are expanded before javac runs.
+			     Without this, IntelliJ may work fine but Maven builds will fail. -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
+
+			<!-- spring-boot-maven-plugin — packages the project into a single
+			     executable JAR (mvn package). Lombok is excluded from the final
+			     artifact because it is only needed at compile time. -->
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+
+		</plugins>
+	</build>
+
+</project>
